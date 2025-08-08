@@ -1,0 +1,46 @@
+  @layer base, utils, components;
+
+  @import "https://cdn.jsdelivr.net/npm/@webtui/css@0.0.5/dist/base.css";
+
+  /* Utils */
+  @import "https://cdn.jsdelivr.net/npm/@webtui/css@0.0.5/dist/utils/box.css";
+
+  /* Components */
+  @import "https://cdn.jsdelivr.net/npm/@webtui/css@0.0.5/dist/components/button.css";
+  @import "https://cdn.jsdelivr.net/npm/@webtui/css@0.0.5/dist/components/typography.css";
+/* * {
+  background-color: papayawhip;
+} */
+
+:root {
+  background-color: papayawhip;
+}
+body{
+  margin-top:5%;
+  margin-left:10%;
+  margin-right:10%;
+  
+}
+header{
+  font-size: 2em;
+  font-weight: bolder;
+}
+
+.top-navigation{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  border: 2px solid blue;
+  padding: 5px;
+}
+.nav{
+   border: 2px solid mediumorchid;
+   background-color: plum;
+}
+.project-section{
+  margin-top: 2%;
+  border: 2px solid blue;
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+}
