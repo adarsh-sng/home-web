@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: oklch(10.51% 0.012 255.4);
+  --color-text: oklch(86.64% 0.024 252.17);
+  --color-card: oklch(13.25% 0.016 261.23);
+  --color-sidebar: oklch(11.75% 0.015 259.02);
+}
+
+body{
+
+  /* #0b0c15 */
+
+  @apply bg-bg text-text
+}
