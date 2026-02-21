@@ -1,0 +1,123 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import {
+  GithubLogoIcon,
+  FigmaLogoIcon,
+  DatabaseIcon,
+  StackIcon,
+} from "@phosphor-icons/react";
+import {
+  Card,
+  CardTitle,
+  CardDescription,
+  CardLinks,
+  CardLink,
+} from "./_app/-components/Card.tsx";
+import Search from "./_app/-components/Search.tsx";
+
+export const Route = createFileRoute("/_app/")({
+  component: RouteComponent,
+});
+
+export default function RouteComponent() {
+  
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,1024px)_1fr] w-full min-h-svh lg:min-h-screen gap-2">
+      <div className="hidden lg:flex flex-col gap-4 p-4 border-r border-accent-red mask-t-from-10% mask-b-from-10%"></div>
+
+      <div className="flex flex-col gap-4 md:gap-6 p-3 md:p-6 items-center mt-3">
+    
+        {/* profile picture */}
+
+        {/* <img
+          src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${Math.random()}`}
+          alt="profile"
+          className="size-26 rounded-full mx-auto mt-4 object-cover bg-accent-purple shadow-accent-pink shadow-md ring-2 ring-app/80 ring-opacity-50"
+        /> */}
+        {/* input box */}
+        <Search />
+
+        {/* grid of bookmarks with add functionality */}
+
+        <Card className="h-full w-full">
+          <div className="">
+            <CardTitle>Dev Tools</CardTitle>
+          </div>
+          <CardLinks className="grid-rows-2">
+            <CardLink
+              href="https://github.com"
+              icon={<GithubLogoIcon size={16} weight="fill" />}
+            >
+              GitHub
+            </CardLink>
+            <CardLink
+              href="https://vercel.com"
+              icon={<StackIcon size={16} weight="fill" />}
+            >
+              Vercel
+            </CardLink>
+            <CardLink
+              href="https://stack.overflow.com"
+              icon={<StackIcon size={16} weight="fill" />}
+            >
+              Stack
+            </CardLink>
+            <CardLink
+              href="https://supabase.com"
+              icon={<DatabaseIcon size={16} weight="fill" />}
+            >
+              Supabase
+            </CardLink>
+          </CardLinks>
+        </Card>
+
+        {/* quick actions menu */}
+        <Card className="w-full">
+          <CardTitle className="mb-4">Tool Tip</CardTitle>
+
+          <CardLinks className="">
+            <CardLink
+              href="https://figma.com"
+              icon={<FigmaLogoIcon size={16} weight="fill" />}
+              className="flex-col"
+            >
+              Figma
+            </CardLink>
+            <CardLink
+              href="https://adobe.com"
+              icon={<StackIcon size={16} weight="fill" />}
+              className="flex-col"
+            >
+              Adobe CC
+            </CardLink>
+            <CardLink
+              href="https://behance.net"
+              icon={<StackIcon size={16} weight="fill" />}
+              className="flex-col"
+            >
+              Behance
+            </CardLink>
+            <CardLink
+              href="https://framer.com"
+              icon={<StackIcon size={16} weight="fill" />}
+              className="flex-col"
+            >
+              Framer
+            </CardLink>
+          </CardLinks>
+        </Card>
+      </div>
+
+      <div className="hidden lg:flex flex-col gap-4 p-4 border-l mask-t-from-10% mask-b-from-10%">
+        {/* <div className="bg-bg-sidebar p-6 text-center  rounded-2xl flex-1 outline  outline-soft">
+          Sidebar Content
+        </div>
+      
+        <div className="bg-bg-sidebar p-6 text-center  rounded-2xl flex-2 outline outline-soft">
+          Sidebar Content
+        </div> */}
+      </div>
+    </div>
+  );
+}

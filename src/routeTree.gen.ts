@@ -9,93 +9,135 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as FooRouteRouteImport } from './routes/_foo/route'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as FooBarRouteImport } from './routes/_foo/bar'
+import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppReadingRouteImport } from './routes/_app/reading'
+import { Route as AppPomodoroRouteImport } from './routes/_app/pomodoro'
+import { Route as AppNotesRouteImport } from './routes/_app/notes'
 
-const FooRouteRoute = FooRouteRouteImport.update({
-  id: '/_foo',
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRouteRoute,
 } as any)
-const FooBarRoute = FooBarRouteImport.update({
-  id: '/bar',
-  path: '/bar',
-  getParentRoute: () => FooRouteRoute,
+const AppReadingRoute = AppReadingRouteImport.update({
+  id: '/reading',
+  path: '/reading',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPomodoroRoute = AppPomodoroRouteImport.update({
+  id: '/pomodoro',
+  path: '/pomodoro',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppNotesRoute = AppNotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/bar': typeof FooBarRoute
+  '/': typeof AppIndexRoute
+  '/notes': typeof AppNotesRoute
+  '/pomodoro': typeof AppPomodoroRoute
+  '/reading': typeof AppReadingRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/bar': typeof FooBarRoute
+  '/notes': typeof AppNotesRoute
+  '/pomodoro': typeof AppPomodoroRoute
+  '/reading': typeof AppReadingRoute
+  '/': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/_foo': typeof FooRouteRouteWithChildren
-  '/_foo/bar': typeof FooBarRoute
+  '/_app': typeof AppRouteRouteWithChildren
+  '/_app/notes': typeof AppNotesRoute
+  '/_app/pomodoro': typeof AppPomodoroRoute
+  '/_app/reading': typeof AppReadingRoute
+  '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/bar'
+  fullPaths: '/' | '/notes' | '/pomodoro' | '/reading'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bar'
-  id: '__root__' | '/' | '/_foo' | '/_foo/bar'
+  to: '/notes' | '/pomodoro' | '/reading' | '/'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_app/notes'
+    | '/_app/pomodoro'
+    | '/_app/reading'
+    | '/_app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  FooRouteRoute: typeof FooRouteRouteWithChildren
+  AppRouteRoute: typeof AppRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_foo': {
-      id: '/_foo'
+    '/_app': {
+      id: '/_app'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof FooRouteRouteImport
+      preLoaderRoute: typeof AppRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRouteRoute
     }
-    '/_foo/bar': {
-      id: '/_foo/bar'
-      path: '/bar'
-      fullPath: '/bar'
-      preLoaderRoute: typeof FooBarRouteImport
-      parentRoute: typeof FooRouteRoute
+    '/_app/reading': {
+      id: '/_app/reading'
+      path: '/reading'
+      fullPath: '/reading'
+      preLoaderRoute: typeof AppReadingRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/pomodoro': {
+      id: '/_app/pomodoro'
+      path: '/pomodoro'
+      fullPath: '/pomodoro'
+      preLoaderRoute: typeof AppPomodoroRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/notes': {
+      id: '/_app/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof AppNotesRouteImport
+      parentRoute: typeof AppRouteRoute
     }
   }
 }
 
-interface FooRouteRouteChildren {
-  FooBarRoute: typeof FooBarRoute
+interface AppRouteRouteChildren {
+  AppNotesRoute: typeof AppNotesRoute
+  AppPomodoroRoute: typeof AppPomodoroRoute
+  AppReadingRoute: typeof AppReadingRoute
+  AppIndexRoute: typeof AppIndexRoute
 }
 
-const FooRouteRouteChildren: FooRouteRouteChildren = {
-  FooBarRoute: FooBarRoute,
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppNotesRoute: AppNotesRoute,
+  AppPomodoroRoute: AppPomodoroRoute,
+  AppReadingRoute: AppReadingRoute,
+  AppIndexRoute: AppIndexRoute,
 }
 
-const FooRouteRouteWithChildren = FooRouteRoute._addFileChildren(
-  FooRouteRouteChildren,
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  FooRouteRoute: FooRouteRouteWithChildren,
+  AppRouteRoute: AppRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
